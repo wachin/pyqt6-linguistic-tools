@@ -15,6 +15,7 @@
   <img alt="Core dependencies: none" src="https://img.shields.io/badge/core%20deps-none-2ea44f">
   <img alt="Qt is optional" src="https://img.shields.io/badge/Qt-optional-41CD52?logo=qt&logoColor=white">
   <img alt="Platforms: Linux, Windows and macOS" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey">
+  <a href="https://www.gnu.org/licenses/gpl-3.0.html"><img alt="License: GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-blue"></a>
   <img alt="Fast tests: 318" src="https://img.shields.io/badge/tests-318%20fast-brightgreen">
   <img alt="mypy clean" src="https://img.shields.io/badge/mypy-clean-blue">
   <img alt="CI is manual-only" src="https://img.shields.io/badge/CI-manual--only-lightgrey">
@@ -52,6 +53,29 @@ may be added later as optional backends without changing the public API.
 > [`docs/testing.md`](docs/testing.md),
 > [`docs/platform-testing.md`](docs/platform-testing.md), and
 > [`docs/continuous-integration.md`](docs/continuous-integration.md).
+
+## About and credits
+
+**PyQt6 Linguistic Tools** gives Python and PyQt6 applications portable spell
+checking, spelling suggestions, personal and ignored words, a thesaurus, and a
+verified dictionary download manager. The Spylls and PyThes engines are pure
+Python, so the same code runs on Linux, Windows and macOS without bundling
+Hunspell, MyThes or KDE Frameworks: Linux system dictionaries are discovered
+automatically, while Windows and macOS download validated bundles from the
+LibreOffice corpus. The optional Qt layer adds editor highlighting, a
+suggestions context menu, a thesaurus browser and the Dictionary Download
+Manager.
+
+| | |
+|---|---|
+| Author | Washington Indacochea Delgado |
+| Email | <linuxfrontier@proton.me> |
+| Website | <https://github.com/wachin/pyqt6-linguistic-tools> |
+| License | GPL-3.0-only, GNU General Public License version 3 |
+
+The same details appear under **About…** in the Dictionary Download Manager and
+are stored once in [`src/pyqt6_linguistic_tools/about.py`](src/pyqt6_linguistic_tools/about.py),
+so the dialog, the package metadata and this page cannot drift apart.
 
 ## How it fits together
 

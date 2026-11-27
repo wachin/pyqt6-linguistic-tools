@@ -5,16 +5,28 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pyqt6-linguistic-tools"
 version = "1.0.0"
-description = "Reusable cross-platform linguistic tools for Python and PyQt6"
+description = "Portable spell checking, suggestions, personal words, thesaurus and a verified dictionary manager for Python and PyQt6 applications"
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [{ name = "GuitarChordStudio contributors" }]
+authors = [
+  { name = "Washington Indacochea Delgado", email = "linuxfrontier@proton.me" },
+]
+maintainers = [
+  { name = "Washington Indacochea Delgado", email = "linuxfrontier@proton.me" },
+]
+license = { text = "GPL-3.0-only" }
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
+  "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
   "Programming Language :: Python :: 3",
   "Operating System :: OS Independent",
   "Topic :: Text Processing :: Linguistic",
 ]
+
+[project.urls]
+Homepage = "https://github.com/wachin/pyqt6-linguistic-tools"
+Repository = "https://github.com/wachin/pyqt6-linguistic-tools"
+Issues = "https://github.com/wachin/pyqt6-linguistic-tools/issues"
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
@@ -31,7 +43,7 @@ include = ["pyqt6_linguistic_tools*", "spylls*", "pythes*"]
 exclude = ["tests*"]
 
 [tool.setuptools]
-license-files = ["libs/spylls/LICENSE", "libs/pythes/LICENSE"]
+license-files = ["LICENSE", "libs/spylls/LICENSE", "libs/pythes/LICENSE"]
 
 [tool.setuptools.package-data]
 "pyqt6_linguistic_tools" = ["data/*.json", "translations/*.qm", "translations/*.ts"]

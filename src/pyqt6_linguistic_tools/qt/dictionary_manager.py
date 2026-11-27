@@ -1349,6 +1349,10 @@ class DictionaryManagerDialog(QDialog):
         layout.addWidget(self._manager, 1)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, self)
         buttons.rejected.connect(self.reject)
+        self.about_button = QPushButton(self.tr("About…"), self)
+        self.about_button.setToolTip(self.tr("Show the project credits and license"))
+        self.about_button.clicked.connect(self.show_about)
+        buttons.addButton(self.about_button, QDialogButtonBox.ButtonRole.ActionRole)
         layout.addWidget(buttons)
 
         self.setWindowTitle(self.tr("Dictionary Download Manager"))
@@ -1363,6 +1367,18 @@ class DictionaryManagerDialog(QDialog):
         self._manager.download_started.connect(self.download_started.emit)
         self._manager.download_finished.connect(self.download_finished.emit)
         self._manager.download_cancelled.connect(self.download_cancelled.emit)
+
+    def show_about(self) -> None:
+        """Show the project credits, contact details and license."""
+
+        from pyqt6_linguistic_tools import __version__
+        from pyqt6_linguistic_tools.about import about_text_html
+
+        QMessageBox.about(
+            self,
+            self.tr("About PyQt6 Linguistic Tools"),
+            about_text_html(__version__),
+        )
 
     def _default_window_geometry(self) -> None:
         screen = QGuiApplication.primaryScreen()

@@ -4,6 +4,11 @@ This project follows Semantic Versioning.
 
 ## Unreleased
 
+- Add project credits: `about.py` stores the author, contact address, website,
+  description and license in one place, exported from the package as
+  `about_text_plain()` and `about_text_html()`. The Dictionary Download Manager
+  gains an **About…** button that shows them, and `pyproject.toml` now declares
+  the author, maintainers, GPL-3.0-only license and project URLs.
 - Ship the 57-entry `dictionaries.json` catalog as package data and add
   `load_bundled_dictionary_catalog()`. Move the catalog generator to
   `tools/fetch-dict-list.py`; it records the SHA-256 digest that GitHub exposes

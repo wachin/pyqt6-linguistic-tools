@@ -13,6 +13,20 @@ Typical usage::
     decorator = LinguisticTextEditDecorator(editor, service)
 """
 
+from pyqt6_linguistic_tools.about import (
+    AUTHOR_EMAIL,
+    AUTHOR_NAME,
+    LICENSE_NAME,
+    LICENSE_URL,
+    PROJECT_DESCRIPTION,
+    PROJECT_NAME,
+    PROJECT_SUMMARY,
+    PROJECT_TITLE,
+    PROJECT_URL,
+    about_lines,
+    about_text_html,
+    about_text_plain,
+)
 from pyqt6_linguistic_tools.backends import (
     PyThesBackend,
     SpellCheckerBackend,
@@ -150,6 +164,19 @@ from pyqt6_linguistic_tools.validation import (
 __version__ = "1.0.0"
 
 __all__ = [
+    # Project metadata
+    "AUTHOR_EMAIL",
+    "AUTHOR_NAME",
+    "LICENSE_NAME",
+    "LICENSE_URL",
+    "PROJECT_DESCRIPTION",
+    "PROJECT_NAME",
+    "PROJECT_SUMMARY",
+    "PROJECT_TITLE",
+    "PROJECT_URL",
+    "about_lines",
+    "about_text_html",
+    "about_text_plain",
     # Core service
     "DiagnosticHandler",
     "LinguisticService",

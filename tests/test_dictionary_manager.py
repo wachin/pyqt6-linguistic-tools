@@ -424,3 +424,32 @@ def test_manager_exposes_dictionary_folder_and_personal_backup(
 
     assert widget.open_dictionary_folder()
     assert opened == [managed.root.parent]
+
+def test_dialog_shows_an_about_button_with_the_project_credits(application, tmp_path, monkeypatch):
+    from pyqt6_linguistic_tools import AUTHOR_EMAIL, AUTHOR_NAME, PROJECT_URL
+    from pyqt6_linguistic_tools.qt import dictionary_manager as manager_module
+
+    service, managed, user = _service(tmp_path)
+    dialog = DictionaryManagerDialog(
+        service,
+        managed_provider=managed,
+        user_provider=user,
+    )
+
+    assert dialog.about_button.text() == "About…"
+    assert dialog.about_button.isEnabled()
+
+    shown: list[tuple[str, str]] = []
+    monkeypatch.setattr(
+        manager_module.QMessageBox,
+        "about",
+        lambda parent, title, text: shown.append((title, text)) or None,
+    )
+    dialog.about_button.click()
+
+    assert len(shown) == 1
+    title, text = shown[0]
+    assert title == "About PyQt6 Linguistic Tools"
+    for expected in (AUTHOR_NAME, AUTHOR_EMAIL, PROJECT_URL, "GPL-3.0-only"):
+        assert expected in text
+    dialog.deleteLater()
