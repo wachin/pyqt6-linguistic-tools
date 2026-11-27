@@ -25,6 +25,7 @@ from pyqt6_linguistic_tools.providers import (
 )
 from pyqt6_linguistic_tools.qt._compat import require_pyqt6
 from pyqt6_linguistic_tools.qt.dictionary_download import DictionaryDownloadTask
+from pyqt6_linguistic_tools.qt.icons import application_icon, application_pixmap
 from pyqt6_linguistic_tools.service import LinguisticService
 
 
@@ -1333,6 +1334,9 @@ class DictionaryManagerDialog(QDialog):
             | Qt.WindowType.WindowMinMaxButtonsHint
             | Qt.WindowType.WindowCloseButtonHint
         )
+        # The dialog owns the toolkit icon, so the About box and any child window
+        # do not inherit the host application's icon.
+        self.setWindowIcon(application_icon())
         self.setSizeGripEnabled(True)
         self.setMinimumSize(760, 500)
         self._manager = DictionaryManagerWidget(
@@ -1368,17 +1372,25 @@ class DictionaryManagerDialog(QDialog):
         self._manager.download_finished.connect(self.download_finished.emit)
         self._manager.download_cancelled.connect(self.download_cancelled.emit)
 
-    def show_about(self) -> None:
-        """Show the project credits, contact details and license."""
+    def _about_message_box(self) -> QMessageBox:
+        """Build the credits window without showing it (also used by tests)."""
 
         from pyqt6_linguistic_tools import __version__
         from pyqt6_linguistic_tools.about import about_text_html
 
-        QMessageBox.about(
-            self,
-            self.tr("About PyQt6 Linguistic Tools"),
-            about_text_html(__version__),
-        )
+        box = QMessageBox(self)
+        box.setWindowTitle(self.tr("About PyQt6 Linguistic Tools"))
+        box.setWindowIcon(application_icon())
+        box.setIconPixmap(application_pixmap(64))
+        box.setTextFormat(Qt.TextFormat.RichText)
+        box.setText(about_text_html(__version__))
+        box.setStandardButtons(QMessageBox.StandardButton.Ok)
+        return box
+
+    def show_about(self) -> None:
+        """Show the project credits, contact details and license."""
+
+        self._about_message_box().exec()
 
     def _default_window_geometry(self) -> None:
         screen = QGuiApplication.primaryScreen()

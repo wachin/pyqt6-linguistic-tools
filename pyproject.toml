@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -14,10 +14,10 @@ authors = [
 maintainers = [
   { name = "Washington Indacochea Delgado", email = "linuxfrontier@proton.me" },
 ]
-license = { text = "GPL-3.0-only" }
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "libs/spylls/LICENSE", "libs/pythes/LICENSE"]
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
-  "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
   "Programming Language :: Python :: 3",
   "Operating System :: OS Independent",
   "Topic :: Text Processing :: Linguistic",
@@ -42,11 +42,14 @@ where = ["src", "libs/spylls", "libs/pythes"]
 include = ["pyqt6_linguistic_tools*", "spylls*", "pythes*"]
 exclude = ["tests*"]
 
-[tool.setuptools]
-license-files = ["LICENSE", "libs/spylls/LICENSE", "libs/pythes/LICENSE"]
-
 [tool.setuptools.package-data]
-"pyqt6_linguistic_tools" = ["data/*.json", "translations/*.qm", "translations/*.ts"]
+"pyqt6_linguistic_tools" = [
+  "data/*.json",
+  "translations/*.qm",
+  "translations/*.ts",
+  "icons/*.svg",
+  "icons/*.png",
+]
 "spylls.hunspell" = ["data/**/*.aff", "data/**/*.dic", "data/**/README*"]
 
 [tool.pytest.ini_options]

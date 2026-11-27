@@ -56,6 +56,8 @@ may be added later as optional backends without changing the public API.
 
 ## About and credits
 
+<p align="center"><img src="src/pyqt6_linguistic_tools/icons/app.svg" alt="PyQt6 Linguistic Tools icon" width="88"></p>
+
 **PyQt6 Linguistic Tools** gives Python and PyQt6 applications portable spell
 checking, spelling suggestions, personal and ignored words, a thesaurus, and a
 verified dictionary download manager. The Spylls and PyThes engines are pure
@@ -76,6 +78,12 @@ Manager.
 The same details appear under **About…** in the Dictionary Download Manager and
 are stored once in [`src/pyqt6_linguistic_tools/about.py`](src/pyqt6_linguistic_tools/about.py),
 so the dialog, the package metadata and this page cannot drift apart.
+
+The application icon ships as `src/pyqt6_linguistic_tools/icons/app.svg` with a
+256 px `app-256.png` next to it, which is the raster `QIcon` loads so the window
+icon never depends on Qt's SVG plugin. `docs/assets/app.ico` is the multi-size
+Windows icon (16, 24, 32, 48, 64, 128 and 256 px) for installers, shortcuts and
+executable resources; regenerate both with `python3 tools/render-app-icon.py`.
 
 ## How it fits together
 

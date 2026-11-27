@@ -4,6 +4,14 @@ This project follows Semantic Versioning.
 
 ## Unreleased
 
+- Add the project icon: `icons/app.svg` with a 256 px raster, loaded by
+  `qt.icons.application_icon()` as the window icon of the Dictionary Download
+  Manager, so the About window no longer shows the host application's icon.
+  Ship `docs/assets/app.ico` (16–256 px) for Windows installers and add
+  `tools/render-app-icon.py` to regenerate the raster and the ICO from the SVG.
+  Package metadata now uses PEP 639 (`license = "GPL-3.0-only"` and
+  `project.license-files`), which drops the deprecated license table and
+  classifier warnings.
 - Add project credits: `about.py` stores the author, contact address, website,
   description and license in one place, exported from the package as
   `about_text_plain()` and `about_text_html()`. The Dictionary Download Manager

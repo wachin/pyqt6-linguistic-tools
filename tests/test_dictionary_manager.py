@@ -438,18 +438,23 @@ def test_dialog_shows_an_about_button_with_the_project_credits(application, tmp_
 
     assert dialog.about_button.text() == "About…"
     assert dialog.about_button.isEnabled()
+    assert not dialog.windowIcon().isNull()
 
-    shown: list[tuple[str, str]] = []
+    shown: list[object] = []
     monkeypatch.setattr(
         manager_module.QMessageBox,
-        "about",
-        lambda parent, title, text: shown.append((title, text)) or None,
+        "exec",
+        lambda box: shown.append(box) or 0,
     )
     dialog.about_button.click()
 
     assert len(shown) == 1
-    title, text = shown[0]
-    assert title == "About PyQt6 Linguistic Tools"
+    box = shown[0]
+    assert box.windowTitle() == "About PyQt6 Linguistic Tools"
+    text = box.text()
     for expected in (AUTHOR_NAME, AUTHOR_EMAIL, PROJECT_URL, "GPL-3.0-only"):
         assert expected in text
+    # The About window carries the toolkit icon, not the host application's.
+    assert not box.windowIcon().isNull()
+    assert not box.iconPixmap().isNull()
     dialog.deleteLater()
