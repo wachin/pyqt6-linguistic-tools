@@ -2,7 +2,7 @@
 
 This project follows Semantic Versioning.
 
-## Unreleased
+## 1.1.0 — 2026-11-27
 
 - Add the project icon: `icons/app.svg` with a 256 px raster, loaded by
   `qt.icons.application_icon()` as the window icon of the Dictionary Download

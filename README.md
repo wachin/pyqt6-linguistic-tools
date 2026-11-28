@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/wachin/pyqt6-linguistic-tools"><img alt="GitHub repository" src="https://img.shields.io/badge/github-wachin%2Fpyqt6--linguistic--tools-181717?logo=github"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-0f766e">
+  <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-0f766e">
   <img alt="Core dependencies: none" src="https://img.shields.io/badge/core%20deps-none-2ea44f">
   <img alt="Qt is optional" src="https://img.shields.io/badge/Qt-optional-41CD52?logo=qt&logoColor=white">
   <img alt="Platforms: Linux, Windows and macOS" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey">
@@ -48,8 +48,10 @@ Linux, Windows, and macOS without bundling Hunspell, MyThes, or KDE Frameworks.
 Native Hunspell and MyThes are outside the scope of this portable stage. They
 may be added later as optional backends without changing the public API.
 
-> **Status:** `1.0.0` is the first stable release. The fast suite, typing
-> checks, platform smoke tests, and the manual-only CI matrix are documented in
+> **Status:** `1.0.0` was the first stable release; `1.1.0` adds the project
+> credits, the About dialog with its own icon, and the Windows ICO. The fast
+> suite, typing checks, platform smoke tests, and the manual-only CI matrix are
+> documented in
 > [`docs/testing.md`](docs/testing.md),
 > [`docs/platform-testing.md`](docs/platform-testing.md), and
 > [`docs/continuous-integration.md`](docs/continuous-integration.md).
